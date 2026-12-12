@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3006:3006"
+    environment:
+      PORT: 3006
+      DB_MODE: mongo
+      MONGO_URI: mongodb://mongo:27017/news_magazine
+      JWT_SECRET: change-this-in-production
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27022:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
